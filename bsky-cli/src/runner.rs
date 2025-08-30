@@ -387,7 +387,7 @@ impl Runner {
                             .com
                             .atproto
                             .repo
-                            .upload_blob(buf)
+                            .upload_blob(buf, "*/*".to_string())
                             .await
                             .expect("upload blob");
                         images.push(

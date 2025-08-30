@@ -4481,6 +4481,7 @@ where
     pub async fn upload_blob(
         &self,
         input: Vec<u8>,
+        mime_type: impl AsRef<str>,
     ) -> atrium_xrpc::Result<
         crate::com::atproto::repo::upload_blob::Output,
         crate::com::atproto::repo::upload_blob::Error,
@@ -4498,7 +4499,7 @@ where
                     nsid: crate::com::atproto::repo::upload_blob::NSID.into(),
                     parameters: None,
                     input: Some(atrium_xrpc::InputDataOrBytes::Bytes(input)),
-                    encoding: Some(String::from("*/*")),
+                    encoding: Some(mime_type.as_ref().to_string()),
                 },
             )
             .await?;
